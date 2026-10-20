@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Token màu dạng "R G B" để Tailwind dùng được opacity (bg-primary/10). Màu thương hiệu lấy theo app (indigo #4F46E5). */
+:root {
+  --bg: 246 247 251;
+  --surface: 255 255 255;
+  --muted: 241 243 248;
+  --border: 226 229 238;
+  --fg: 17 24 39;
+  --fg-muted: 75 85 99;
+  --fg-subtle: 107 114 128;
+  --primary: 79 70 229;
+  --primary-soft: 238 242 255;
+  --on-primary: 255 255 255;
+  --success: 4 120 87;
+  --success-soft: 209 250 229;
+  --warning: 180 83 9;
+  --warning-soft: 254 243 199;
+  --danger: 220 38 38;
+  --danger-soft: 254 226 226;
+  --info: 3 105 161;
+  --info-soft: 224 242 254;
+
+  /* Màu chart (cùng hệ, phân biệt được cả ở chế độ tối) */
+  --chart-1: 79 70 229;
+  --chart-2: 16 185 129;
+  --chart-3: 245 158 11;
+  --chart-4: 236 72 153;
+  --chart-5: 14 165 233;
+  --chart-grid: 226 229 238;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: 11 15 25;
+  --surface: 20 26 40;
+  --muted: 30 37 54;
+  --border: 45 54 76;
+  --fg: 241 245 249;
+  --fg-muted: 180 190 206;
+  --fg-subtle: 140 152 172;
+  --primary: 129 140 248;
+  --primary-soft: 36 38 82;
+  --on-primary: 15 17 40;
+  --success: 52 211 153;
+  --success-soft: 6 54 42;
+  --warning: 251 191 36;
+  --warning-soft: 66 46 6;
+  --danger: 248 113 113;
+  --danger-soft: 72 20 24;
+  --info: 56 189 248;
+  --info-soft: 8 47 73;
+
+  --chart-1: 129 140 248;
+  --chart-2: 52 211 153;
+  --chart-3: 251 191 36;
+  --chart-4: 244 114 182;
+  --chart-5: 56 189 248;
+  --chart-grid: 45 54 76;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-size: 15px;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
