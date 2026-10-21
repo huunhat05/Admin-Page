@@ -40,7 +40,7 @@ export function UserGrowthChart({
               cursor={{ stroke: c.grid }}
               content={<ChartTooltip labelFormatter={formatDate} valueFormatter={(v) => formatNumber(v)} />}
             />
-            <Legend verticalAlign="top" height={28} iconType="plainline" />
+            <Legend verticalAlign="top" align="right" height={28} iconType="plainline" wrapperStyle={{ fontSize: 12 }} />
             <Line
               type="monotone"
               dataKey="newUsers"

@@ -73,7 +73,7 @@ export function AiCostChart({
                 />
               }
             />
-            <Legend verticalAlign="top" height={28} />
+            <Legend verticalAlign="top" align="right" height={28} wrapperStyle={{ fontSize: 12 }} />
             <Bar yAxisId="cost" dataKey="costVnd" name="Chi phí" fill={c.series[0]} radius={[4, 4, 0, 0]} />
             <Line
               yAxisId="calls"
