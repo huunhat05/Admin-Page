@@ -22,6 +22,13 @@ export function Modal({
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const pressedOnBackdrop = useRef(false)
+
+  const isOutside = (e: { clientX: number; clientY: number }) => {
+    const rect = ref.current?.getBoundingClientRect()
+    if (!rect) return false
+    return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom
+  }
 
   useEffect(() => {
     const dialog = ref.current
@@ -38,8 +45,16 @@ export function Modal({
         e.preventDefault()
         onClose()
       }}
+      // Chỉ đóng khi nhấn VÀ thả chuột đều trên nền mờ (ngoài khung). Popup gốc của trình duyệt
+      // (lịch <input type="date">) nằm ngoài DOM: kéo thanh cuộn rồi thả ra ngoài khung sẽ bắn click
+      // vào <dialog> dù không hề nhấn trên nền → không được đóng.
+      onPointerDown={(e) => {
+        pressedOnBackdrop.current = e.target === ref.current && isOutside(e)
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose()
+        const shouldClose = pressedOnBackdrop.current && e.target === ref.current && isOutside(e)
+        pressedOnBackdrop.current = false
+        if (shouldClose) onClose()
       }}
       className={`m-auto w-[calc(100%-32px)] rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/50 ${
         size === 'lg' ? 'max-w-2xl' : 'max-w-lg'
