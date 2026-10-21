@@ -8,7 +8,8 @@ import { OrderStatusBadge } from '../../components/payments/PaymentBadges'
 import { TransactionsTable } from '../../components/payments/TransactionsTable'
 import { Card } from '../../components/ui/Card'
 import { DataTable, type Column } from '../../components/ui/DataTable'
-import { Input, Select } from '../../components/ui/Field'
+import { Dropdown } from '../../components/ui/Dropdown'
+import { Input } from '../../components/ui/Field'
 import { Pagination } from '../../components/ui/Pagination'
 import { Segmented } from '../../components/ui/Tabs'
 import { EmptyState } from '../../components/ui/States'
@@ -100,19 +101,16 @@ export default function PaymentsPage() {
         />
         <div className="flex flex-wrap items-center gap-2">
           {tab === 'all' && (
-            <Select
-              aria-label="Lọc theo trạng thái giao dịch"
-              className="w-auto min-w-[160px]"
+            <Dropdown
+              label="Lọc theo trạng thái giao dịch"
+              className="w-full sm:w-52"
               value={status}
-              onChange={(e) => updateParams({ status: e.target.value, page: null })}
-            >
-              <option value="">Mọi trạng thái</option>
-              {Object.entries(TRANSACTION_STATUS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v.label}
-                </option>
-              ))}
-            </Select>
+              onChange={(v) => updateParams({ status: v, page: null })}
+              options={[
+                { value: '', label: 'Mọi trạng thái' },
+                ...Object.entries(TRANSACTION_STATUS).map(([k, v]) => ({ value: k, label: v.label, tone: v.tone })),
+              ]}
+            />
           )}
           {tab === 'orders' && (
             <>
@@ -127,19 +125,16 @@ export default function PaymentsPage() {
                   onChange={(e) => setSearch(e.target.value)}
                 />
               </div>
-              <Select
-                aria-label="Lọc theo trạng thái đơn"
-                className="w-auto min-w-[150px]"
+              <Dropdown
+                label="Lọc theo trạng thái đơn"
+                className="w-full sm:w-48"
                 value={status}
-                onChange={(e) => updateParams({ status: e.target.value, page: null })}
-              >
-                <option value="">Mọi trạng thái</option>
-                {Object.entries(ORDER_STATUS).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v.label}
-                  </option>
-                ))}
-              </Select>
+                onChange={(v) => updateParams({ status: v, page: null })}
+                options={[
+                  { value: '', label: 'Mọi trạng thái' },
+                  ...Object.entries(ORDER_STATUS).map(([k, v]) => ({ value: k, label: v.label, tone: v.tone })),
+                ]}
+              />
             </>
           )}
           {tab !== 'pending' && <DateRangePicker value={range} onChange={setRange} />}

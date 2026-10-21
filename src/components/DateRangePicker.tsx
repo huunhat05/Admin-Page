@@ -1,9 +1,10 @@
 import { CalendarDays } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { addDays, formatDate, todayVn } from '../lib/format'
+import { addDays, formatDate, formatDayShort, todayVn } from '../lib/format'
 import { RANGE_PRESETS, presetRange, type DateRange } from '../lib/useDateRange'
 import { Button } from './ui/Button'
-import { Field, Input, Select } from './ui/Field'
+import { Dropdown, type DropdownOption } from './ui/Dropdown'
+import { Field, Input } from './ui/Field'
 import { Modal } from './ui/Modal'
 
 /** Backend giới hạn tối đa 366 ngày mỗi lần truy vấn. */
@@ -36,29 +37,40 @@ export function DateRangePicker({ value, onChange }: { value: DateRange; onChang
     setOpen(false)
   }
 
+  const options: DropdownOption<string>[] = [
+    ...RANGE_PRESETS.map((p) => {
+      const r = presetRange(p.key)
+      return {
+        value: p.key,
+        label: p.label,
+        hint: r.from === r.to ? formatDayShort(r.from) : `${formatDayShort(r.from)} – ${formatDayShort(r.to)}`,
+      }
+    }),
+    { value: 'custom', label: 'Tùy chọn…', separated: true },
+  ]
+
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Select
-        aria-label="Khoảng thời gian"
-        className="w-auto min-w-[140px]"
+    <>
+      <Dropdown
+        label="Khoảng thời gian"
         value={matched?.key ?? 'custom'}
-        onChange={(e) => {
-          if (e.target.value === 'custom') setOpen(true)
-          else onChange(presetRange(e.target.value as (typeof RANGE_PRESETS)[number]['key']))
+        options={options}
+        align="end"
+        icon={<CalendarDays className="h-4 w-4" />}
+        className="w-full sm:w-auto"
+        renderValue={() => (
+          <span className="truncate">
+            <span className="font-medium">{matched?.label ?? 'Tùy chọn'}</span>
+            <span className="tabular ml-2 text-fg-subtle">
+              {formatDate(value.from)} – {formatDate(value.to)}
+            </span>
+          </span>
+        )}
+        onChange={(key) => {
+          if (key === 'custom') setOpen(true)
+          else onChange(presetRange(key as (typeof RANGE_PRESETS)[number]['key']))
         }}
-      >
-        {RANGE_PRESETS.map((p) => (
-          <option key={p.key} value={p.key}>
-            {p.label}
-          </option>
-        ))}
-        <option value="custom">Tùy chọn…</option>
-      </Select>
-      <Button variant="secondary" icon={<CalendarDays className="h-4 w-4" aria-hidden />} onClick={() => setOpen(true)}>
-        <span className="tabular">
-          {formatDate(value.from)} – {formatDate(value.to)}
-        </span>
-      </Button>
+      />
 
       <Modal
         open={open}
@@ -106,6 +118,6 @@ export function DateRangePicker({ value, onChange }: { value: DateRange; onChang
           </p>
         )}
       </Modal>
-    </div>
+    </>
   )
 }

@@ -8,7 +8,8 @@ import { UserGrowthChart } from '../../components/users/UserGrowthChart'
 import { Badge } from '../../components/ui/Badge'
 import { Card, CardBody, CardHeader } from '../../components/ui/Card'
 import { DataTable, type Column } from '../../components/ui/DataTable'
-import { Input, Select } from '../../components/ui/Field'
+import { Dropdown } from '../../components/ui/Dropdown'
+import { Input } from '../../components/ui/Field'
 import { Pagination } from '../../components/ui/Pagination'
 import { StatCard } from '../../components/ui/StatCard'
 import { EmptyState, ErrorState } from '../../components/ui/States'
@@ -189,32 +190,23 @@ export default function UsersPage() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <Select
-            aria-label="Lọc theo trạng thái"
-            className="w-auto min-w-[150px]"
+          <Dropdown
+            label="Lọc theo trạng thái"
+            className="w-full sm:w-48"
             value={status}
-            onChange={(e) => setParam('status', e.target.value)}
-          >
-            <option value="">Mọi trạng thái</option>
-            {STATUSES.map((st) => (
-              <option key={st} value={st}>
-                {ACCOUNT_STATUS[st].label}
-              </option>
-            ))}
-          </Select>
-          <Select
-            aria-label="Lọc theo gói"
-            className="w-auto min-w-[120px]"
+            onChange={(v) => setParam('status', v)}
+            options={[
+              { value: '', label: 'Mọi trạng thái' },
+              ...STATUSES.map((st) => ({ value: st, label: ACCOUNT_STATUS[st].label, tone: ACCOUNT_STATUS[st].tone })),
+            ]}
+          />
+          <Dropdown
+            label="Lọc theo gói"
+            className="w-full sm:w-36"
             value={plan}
-            onChange={(e) => setParam('plan', e.target.value)}
-          >
-            <option value="">Mọi gói</option>
-            {PLANS.map((p) => (
-              <option key={p} value={p}>
-                {PLAN[p].label}
-              </option>
-            ))}
-          </Select>
+            onChange={(v) => setParam('plan', v)}
+            options={[{ value: '', label: 'Mọi gói' }, ...PLANS.map((p) => ({ value: p, label: PLAN[p].label, tone: PLAN[p].tone }))]}
+          />
         </div>
         <DataTable
           columns={columns}
