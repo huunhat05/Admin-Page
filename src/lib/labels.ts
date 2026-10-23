@@ -2,6 +2,8 @@
 import type {
   AccountStatus,
   BillingCycle,
+  CampaignDevice,
+  CampaignPlatform,
   PaymentOrderStatus,
   PaymentResolution,
   PaymentTransactionStatus,
@@ -62,3 +64,38 @@ export const RESOLUTION: LabelMap<PaymentResolution> = {
   REFUNDED: { label: 'Đã hoàn tiền', tone: 'info' },
   DISMISSED: { label: 'Đã bỏ qua', tone: 'neutral' },
 }
+
+export const CAMPAIGN_PLATFORMS: CampaignPlatform[] = [
+  'FACEBOOK',
+  'TIKTOK',
+  'INSTAGRAM',
+  'ZALO',
+  'YOUTUBE',
+  'GOOGLE',
+  'OTHER',
+]
+
+/** `code` là hậu tố của mã link: `{slug}-{code}`, khớp Backend. */
+export const CAMPAIGN_PLATFORM: Record<CampaignPlatform, { label: string; code: string }> = {
+  FACEBOOK: { label: 'Facebook', code: 'fb' },
+  TIKTOK: { label: 'TikTok', code: 'tt' },
+  INSTAGRAM: { label: 'Instagram', code: 'ig' },
+  ZALO: { label: 'Zalo', code: 'zl' },
+  YOUTUBE: { label: 'YouTube', code: 'yt' },
+  GOOGLE: { label: 'Google', code: 'gg' },
+  OTHER: { label: 'Khác', code: 'kh' },
+}
+
+export const CAMPAIGN_DEVICES: CampaignDevice[] = ['ANDROID', 'IOS', 'DESKTOP', 'OTHER']
+
+export const CAMPAIGN_DEVICE: Record<CampaignDevice, string> = {
+  ANDROID: 'Android',
+  IOS: 'iOS',
+  DESKTOP: 'Máy tính',
+  OTHER: 'Khác',
+}
+
+export const CAMPAIGN_STATUS = {
+  active: { label: 'Đang chạy', tone: 'success' },
+  archived: { label: 'Đã lưu trữ', tone: 'neutral' },
+} as const satisfies Record<string, { label: string; tone: BadgeTone }>

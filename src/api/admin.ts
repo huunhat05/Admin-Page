@@ -12,6 +12,9 @@ import type {
   AiUsageSummary,
   AiUsageUser,
   AiUsageUserLogs,
+  CampaignDetail,
+  CampaignSummary,
+  CreateCampaignRequest,
   DashboardOverview,
   DashboardRevenue,
   DashboardSubscribers,
@@ -26,6 +29,7 @@ import type {
   ResolveTransactionRequest,
   Review,
   ReviewSummary,
+  UpdateCampaignRequest,
 } from '../lib/types'
 
 const PAGE_SIZE = 20
@@ -294,5 +298,42 @@ export function useAiUsageLogs(accountId: string | undefined, range: DateRange, 
       api<AiUsageUserLogs>(`/admin/ai-usage/users/${accountId}/logs`, { query: { ...range, page, size: PAGE_SIZE } }),
     enabled: Boolean(accountId),
     placeholderData: keepPreviousData,
+  })
+}
+
+// ---------- Campaigns ----------
+
+export function useCampaigns(range: DateRange, includeArchived: boolean) {
+  return useQuery({
+    queryKey: ['campaigns', 'list', range, includeArchived],
+    queryFn: () => api<CampaignSummary[]>('/admin/campaigns', { query: { ...range, includeArchived } }),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useCampaign(id: string | undefined, range: DateRange) {
+  return useQuery({
+    queryKey: ['campaigns', 'detail', id, range],
+    queryFn: () => api<CampaignDetail>(`/admin/campaigns/${id}`, { query: { ...range } }),
+    enabled: Boolean(id),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useCreateCampaign() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (body: CreateCampaignRequest) => api<CampaignDetail>('/admin/campaigns', { method: 'POST', body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['campaigns'] }),
+  })
+}
+
+/** Slug không đổi được; archived = true thì mã link vẫn chạy nhưng chuyển về landing. */
+export function useUpdateCampaign() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; body: UpdateCampaignRequest }) =>
+      api<CampaignDetail>(`/admin/campaigns/${id}`, { method: 'PUT', body }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['campaigns'] }),
   })
 }

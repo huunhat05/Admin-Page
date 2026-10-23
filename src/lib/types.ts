@@ -359,3 +359,88 @@ export interface AiUsageUserLogs {
   totals: AiUsageUser
   logs: PageResponse<AiUsageLogItem>
 }
+
+// ---------- Campaigns (link theo dõi chiến dịch) ----------
+
+export type CampaignPlatform = 'FACEBOOK' | 'TIKTOK' | 'INSTAGRAM' | 'ZALO' | 'YOUTUBE' | 'GOOGLE' | 'OTHER'
+export type CampaignDevice = 'ANDROID' | 'IOS' | 'DESKTOP' | 'OTHER'
+
+/** Dòng ở danh sách; các số đã tính trong khoảng ngày (from/to). */
+export interface CampaignSummary {
+  id: string
+  slug: string
+  name: string
+  destinationUrl: string
+  note: string | null
+  archived: boolean
+  /** UTC */
+  createdAt: string
+  clicks: number
+  uniqueVisitors: number
+  signups: number
+  proBuyers: number
+  revenue: number
+}
+
+export interface CampaignTotals {
+  /** Chỉ tính click hợp lệ (đã loại bot và click lặp trong 30 phút) */
+  clicks: number
+  uniqueVisitors: number
+  botClicks: number
+  signups: number
+  verifiedSignups: number
+  proBuyers: number
+  revenue: number
+}
+
+export interface CampaignPlatformStats {
+  platform: CampaignPlatform
+  code: string
+  /** Link đầy đủ để dán lên MXH */
+  url: string
+  clicks: number
+  uniqueVisitors: number
+  signups: number
+  proBuyers: number
+  revenue: number
+  devices: Record<CampaignDevice, number>
+  /** Click mở trong webview của app MXH (FBAN, Zalo, TikTok...) */
+  inAppClicks: number
+}
+
+export interface CampaignDaily {
+  /** yyyy-MM-dd, lịch VN; chỉ có ngày phát sinh click */
+  date: string
+  byPlatform: Partial<Record<CampaignPlatform, number>>
+}
+
+export interface CampaignDetail {
+  id: string
+  slug: string
+  name: string
+  destinationUrl: string
+  note: string | null
+  archived: boolean
+  /** UTC */
+  createdAt: string
+  from: string
+  to: string
+  totals: CampaignTotals
+  /** Đủ 7 nền tảng, đúng thứ tự enum */
+  platforms: CampaignPlatformStats[]
+  daily: CampaignDaily[]
+}
+
+export interface CreateCampaignRequest {
+  slug: string
+  name: string
+  destinationUrl?: string
+  note?: string
+}
+
+export interface UpdateCampaignRequest {
+  name: string
+  destinationUrl?: string
+  note?: string
+  archived: boolean
+}
