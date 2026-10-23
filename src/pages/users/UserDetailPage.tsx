@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLockUser, useRevokePro, useUnlockUser, useUserDetail } from '../../api/admin'
 import { PageHeader } from '../../components/PageHeader'
+import { ReviewImages } from '../../components/ReviewImages'
 import { GrantProModal } from '../../components/users/GrantProModal'
 import { QuotaBar } from '../../components/users/QuotaBar'
 import { Badge } from '../../components/ui/Badge'
@@ -226,6 +227,7 @@ export default function UserDetailPage() {
                   </span>
                 </div>
                 <p className="text-sm text-fg">{d.review.comment || <span className="text-fg-subtle">Không có nhận xét.</span>}</p>
+                <ReviewImages images={d.review.images} onReload={detail.refetch} size="sm" />
               </div>
             ) : (
               <p className="text-sm text-fg-subtle">Chưa đánh giá</p>

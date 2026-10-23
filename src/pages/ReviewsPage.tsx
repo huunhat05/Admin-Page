@@ -16,6 +16,7 @@ import { MetricBar } from '../components/analytics/MetricBar'
 import { axisProps, ChartTooltip, useChartColors } from '../components/charts'
 import { DateRangePicker } from '../components/DateRangePicker'
 import { PageHeader } from '../components/PageHeader'
+import { ReviewImages } from '../components/ReviewImages'
 import { Badge } from '../components/ui/Badge'
 import { Card, CardBody, CardHeader } from '../components/ui/Card'
 import { Checkbox } from '../components/ui/Field'
@@ -94,7 +95,7 @@ function TrendChart({ data }: { data: { date: string; count: number; average: nu
   )
 }
 
-function ReviewRow({ r }: { r: Review }) {
+function ReviewRow({ r, onReload }: { r: Review; onReload: () => Promise<unknown> }) {
   return (
     <li className="px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -108,6 +109,7 @@ function ReviewRow({ r }: { r: Review }) {
       ) : (
         <p className="mt-1.5 text-sm text-fg-subtle">Không có bình luận</p>
       )}
+      <ReviewImages images={r.images} onReload={onReload} className="mt-2" />
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
         <Link to={`/users/${r.accountId}`} className="font-medium text-primary hover:underline">
           {r.fullName || r.email || 'Người dùng'}
@@ -306,7 +308,7 @@ export default function ReviewsPage() {
           <>
             <ul className={list.isPlaceholderData ? 'divide-y divide-border opacity-60' : 'divide-y divide-border'}>
               {list.data.content.map((r) => (
-                <ReviewRow key={r.id} r={r} />
+                <ReviewRow key={r.id} r={r} onReload={list.refetch} />
               ))}
             </ul>
             <Pagination

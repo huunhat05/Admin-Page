@@ -260,6 +260,12 @@ export interface ResolveTransactionRequest {
 
 // ---------- Reviews ----------
 
+export interface ReviewImage {
+  key: string
+  /** Presigned URL, hết hạn sau ~60 phút; null khi backend không ký được */
+  url: string | null
+}
+
 export interface Review {
   id: string
   accountId: string
@@ -269,6 +275,8 @@ export interface Review {
   comment: string | null
   appVersion: string | null
   platform: string | null
+  /** Tối đa 3 ảnh; backend cũ không trả field này → coi như [] */
+  images?: ReviewImage[]
   /** UTC */
   createdAt: string
   /** UTC */
