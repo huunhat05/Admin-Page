@@ -444,3 +444,12 @@ export interface UpdateCampaignRequest {
   note?: string
   archived: boolean
 }
+
+/** GET/PUT /admin/promotions/first-purchase — giảm giá lần nạp đầu (chỉ gói tháng). updatedAt: giờ VN. */
+export interface FirstPurchasePromotion {
+  enabled: boolean
+  discountPercent: number
+  monthlyAmount: number
+  discountedAmount: number
+  updatedAt: string | null
+}

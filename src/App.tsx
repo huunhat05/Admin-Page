@@ -18,6 +18,7 @@ const AiUsagePage = lazy(() => import('./pages/ai-usage/AiUsagePage'))
 const AiUsageUserPage = lazy(() => import('./pages/ai-usage/AiUsageUserPage'))
 const CampaignsPage = lazy(() => import('./pages/campaigns/CampaignsPage'))
 const CampaignDetailPage = lazy(() => import('./pages/campaigns/CampaignDetailPage'))
+const PromotionsPage = lazy(() => import('./pages/PromotionsPage'))
 
 function FullScreenLoader() {
   return (
@@ -72,6 +73,7 @@ export default function App() {
                   <Route path="ai-usage/:accountId" element={<AiUsageUserPage />} />
                   <Route path="campaigns" element={<CampaignsPage />} />
                   <Route path="campaigns/:id" element={<CampaignDetailPage />} />
+                  <Route path="promotions" element={<PromotionsPage />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Suspense>

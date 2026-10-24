@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 import {
+  BadgePercent,
   Bot,
   Crown,
   LayoutDashboard,
@@ -57,6 +58,7 @@ export function AppLayout() {
     { to: '/payments', label: 'Đối soát thanh toán', icon: Receipt, badge: overview.data?.reconciliationCount },
     { to: '/users', label: 'Người dùng', icon: Users },
     { to: '/campaigns', label: 'Chiến dịch', icon: Megaphone },
+    { to: '/promotions', label: 'Khuyến mãi', icon: BadgePercent },
     { to: '/reviews', label: 'Đánh giá', icon: Star },
     { to: '/ai-usage', label: 'Chi phí AI', icon: Bot },
   ]

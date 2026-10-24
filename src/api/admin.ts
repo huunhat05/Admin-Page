@@ -20,6 +20,7 @@ import type {
   DashboardSubscribers,
   DashboardUsers,
   Entitlements,
+  FirstPurchasePromotion,
   ExpiringSubscriber,
   MatchTransactionRequest,
   PageResponse,
@@ -335,5 +336,24 @@ export function useUpdateCampaign() {
     mutationFn: ({ id, body }: { id: string; body: UpdateCampaignRequest }) =>
       api<CampaignDetail>(`/admin/campaigns/${id}`, { method: 'PUT', body }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['campaigns'] }),
+  })
+}
+
+// ── Khuyến mãi ────────────────────────────────────────────────────────────────
+
+export function useFirstPurchasePromotion() {
+  return useQuery({
+    queryKey: ['promotions', 'first-purchase'],
+    queryFn: () => api<FirstPurchasePromotion>('/admin/promotions/first-purchase'),
+  })
+}
+
+/** Bật/tắt hoặc đổi % — áp dụng ngay cho lần mở màn Pro kế tiếp của user, đơn đang chờ giữ giá cũ. */
+export function useUpdateFirstPurchasePromotion() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (body: { enabled: boolean; discountPercent: number }) =>
+      api<FirstPurchasePromotion>('/admin/promotions/first-purchase', { method: 'PUT', body }),
+    onSuccess: (data) => qc.setQueryData(['promotions', 'first-purchase'], data),
   })
 }
