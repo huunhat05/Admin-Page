@@ -37,6 +37,8 @@ export interface Me {
 export interface DashboardOverview {
   today: string
   revenueToday: number
+  /** Đơn PAID hôm nay (giờ VN); backend cũ không có → undefined. */
+  paidOrdersToday?: number
   revenueThisMonth: number
   paidOrdersThisMonth: number
   activePro: number

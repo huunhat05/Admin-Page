@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Clock, Crown, Star, TrendingUp, UserPlus, Users } from 'lucide-react'
+import { AlertTriangle, ArrowRight, CircleCheck, Crown, Star, TrendingUp, UserPlus, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useOverview, useRevenue } from '../api/admin'
 import { PageHeader } from '../components/PageHeader'
@@ -151,10 +151,10 @@ export default function OverviewPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <StatCard
-              label="Đơn đang chờ"
-              value={formatNumber(o?.pendingOrders)}
-              hint="User đang ở màn QR"
-              icon={<Clock className="h-4 w-4" />}
+              label="Đơn thành công"
+              value={formatNumber(o?.paidOrdersToday)}
+              hint={o && `Hôm nay · ${formatNumber(o.paidOrdersThisMonth)} đơn tháng này`}
+              icon={<CircleCheck className="h-4 w-4" />}
               loading={loading}
             />
             <StatCard
