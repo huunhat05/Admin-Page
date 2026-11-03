@@ -85,6 +85,12 @@ export function FunnelCard({ totals, loading }: { totals: CampaignTotals | undef
                 )
               })}
             </ol>
+            {(totals.returningUsers ?? 0) > 0 && (
+              <p className="mt-3 text-xs text-fg-subtle">
+                +<span className="tabular">{formatNumber(totals.returningUsers ?? 0)}</span> người dùng cũ quay lại qua
+                link (không tính vào Đăng ký, có tính vào Mua Pro nên Mua Pro có thể vượt Xác thực).
+              </p>
+            )}
             {totals.botClicks > 0 && (
               <p className="mt-3 text-xs text-fg-subtle">
                 Đã loại <span className="tabular">{formatNumber(totals.botClicks)}</span> lượt bot/xem trước link.

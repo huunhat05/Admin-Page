@@ -149,10 +149,11 @@ export function PlatformLinksCard({
                     <QrCode className="h-4 w-4" aria-hidden />
                   </IconButton>
                 </div>
-                <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-5">
+                <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-6">
                   <Metric label="Click" value={formatNumber(p.clicks)} />
                   <Metric label="Người truy cập" value={formatNumber(p.uniqueVisitors)} />
                   <Metric label="Đăng ký" value={formatNumber(p.signups)} />
+                  <Metric label="Quay lại" value={formatNumber(p.returningUsers ?? 0)} />
                   <Metric label="Mua Pro" value={formatNumber(p.proBuyers)} />
                   <Metric label="Doanh thu" value={formatVnd(p.revenue)} />
                 </dl>

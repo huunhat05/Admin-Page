@@ -97,6 +97,14 @@ export default function CampaignsPage() {
       cell: (c) => formatNumber(c.signups),
     },
     {
+      key: 'returning',
+      header: 'Quay lại',
+      align: 'right',
+      className: 'tabular',
+      hideOnMobile: true,
+      cell: (c) => formatNumber(c.returningUsers ?? 0),
+    },
+    {
       key: 'rate',
       header: 'Đăng ký/click',
       align: 'right',

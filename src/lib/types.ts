@@ -378,6 +378,8 @@ export interface CampaignSummary {
   clicks: number
   uniqueVisitors: number
   signups: number
+  /** Tài khoản cũ đăng nhập qua link trong kỳ (không tính vào signups); backend cũ có thể không trả */
+  returningUsers?: number
   proBuyers: number
   revenue: number
 }
@@ -388,6 +390,8 @@ export interface CampaignTotals {
   uniqueVisitors: number
   botClicks: number
   signups: number
+  /** Tài khoản cũ đăng nhập qua link trong kỳ (không tính vào signups); backend cũ có thể không trả */
+  returningUsers?: number
   verifiedSignups: number
   proBuyers: number
   revenue: number
@@ -401,6 +405,7 @@ export interface CampaignPlatformStats {
   clicks: number
   uniqueVisitors: number
   signups: number
+  returningUsers?: number
   proBuyers: number
   revenue: number
   devices: Record<CampaignDevice, number>
